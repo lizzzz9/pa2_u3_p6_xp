@@ -19,7 +19,7 @@ public class MedirTiempoInterceptor {
 
         long fin = System.currentTimeMillis();
         long tiempoTranscurrido = fin - inicio;
-        System.out.println("Tiempo transcurrido " + tiempoTranscurrido);
+        System.out.println("Tiempo transcurrido " + tiempoTranscurrido+" ms");
         return resultado;
     }
 
