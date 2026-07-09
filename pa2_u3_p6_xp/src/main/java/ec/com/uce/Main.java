@@ -1,10 +1,11 @@
 package ec.com.uce;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.com.uce.application.service.FacturaServiceCompletableFuture;
-import ec.com.uce.application.service.FacturaServiceParalelo;
-import ec.com.uce.domain.model.Factura;
+import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -20,23 +21,21 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaServiceCompletableFuture facturaServiceParalelo;
+        private ReporteService reporteService;
 
         @Override
         public int run(String... args) throws Exception {
-            
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("nombre del hilo Main: " + nombreHilo);
-            System.out.println("ID: "+Thread.currentThread().threadId());
+            List<Reporte> reportes = new ArrayList<>();
+            for (int i = 1; i < 100; i++) {
+                Reporte reporte = new Reporte();
+                reporte.setTitulo("Reporte " + i);
+                reporte.setContenido("Contenido del reporte " + i);
+                reporte.setFechaGeneracion(LocalDate.now());
+                reporte.setFormato("PDF");
+                reportes.add(reporte);
+            }
+            this.reporteService.guardarListaReportes(reportes);
 
-            System.out.println("Inicio Sistema");
-            Factura factura = new Factura();
-            factura.setFecha(LocalDate.of(2026, 06, 24));
-
-            factura.setNumero("001-003");
-            factura.setRuc("ABC123");
-
-            this.facturaServiceParalelo.guardar(factura);
             return 0;
 
         }

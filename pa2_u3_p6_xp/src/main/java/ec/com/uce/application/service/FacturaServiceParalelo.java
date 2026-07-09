@@ -55,6 +55,7 @@ public class FacturaServiceParalelo {
 
         reporteFuture.get();
         mailFuture.get();
+        
 
     }
     // cerrar el proceso de ejecucion indicando que no voy a enviarr ,mas hilos
