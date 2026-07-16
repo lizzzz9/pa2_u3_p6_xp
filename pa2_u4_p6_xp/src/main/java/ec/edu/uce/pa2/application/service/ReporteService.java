@@ -24,7 +24,7 @@ public class ReporteService {
     }
 
     public void guardar(Reporte reporte) {
-        this.reporteRepositoryImpl.persist(reporte);
+        this.reporteRepositoryImpl.getEntityManager().merge(reporte);
 
     }
 
