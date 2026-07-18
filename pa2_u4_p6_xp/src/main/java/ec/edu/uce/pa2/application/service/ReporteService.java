@@ -3,7 +3,6 @@ package ec.edu.uce.pa2.application.service;
 import java.util.List;
 
 import ec.edu.uce.pa2.domain.model.Reporte;
-import ec.edu.uce.pa2.domain.repository.MedirTiempo;
 import ec.edu.uce.pa2.infrastructure.repository.ReporteRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
